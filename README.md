@@ -8,7 +8,7 @@
 <sup>2</sup> Centrum voor Wiskunde en Informatica (CWI)<br>
 <sup>3</sup> University of Trento
 
-[🌐 Project website](https://vibe-hust.github.io/autocache_page/) · <a href="https://github.com/vibe-hust/autocache_code"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/github-mark-white.svg"><img src="docs/assets/github-mark.svg" width="16" height="16" alt="GitHub"></picture> Code repository</a> · [📄 Paper](https://vibe-hust.github.io/autocache_page/AutoCache-paper.pdf)
+[🌐 Project website](https://vibe-hust.github.io/autocache_page/) · <a href="https://github.com/vibe-hust/autocache_code"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/github-mark-white.svg"><img src="docs/assets/github-mark.svg" width="16" height="16" alt="GitHub"></picture> Code repository</a> · [📄 Paper (arXiv)](https://arxiv.org/abs/2612.03856)
 
 AutoCache uses an agent to discover executable caching policies for frozen image
 and video generators. This repository contains the search controllers, model
@@ -109,10 +109,13 @@ If you use this work or code, please cite:
 
 ```bibtex
 @misc{shen2026autocache,
-  title  = {{AutoCache: Agent-Designed Caching for Image and Video Generation}},
-  author = {Shen, Canyu and Chen, Yang and Zhu, Gezhi and Zhou, Xuemei and Long, Teng and Hu, Vincent Tao},
-  year   = {2026},
-  url    = {https://github.com/vibe-hust/autocache_code}
+  title         = {{AutoCache: Agent-Designed Caching for Image and Video Generation}},
+  author        = {Shen, Canyu and Chen, Yang and Zhu, Gezhi and Zhou, Xuemei and Long, Teng and Hu, Vincent Tao},
+  year          = {2026},
+  eprint        = {2612.03856},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.03856}
 }
 ```
 
