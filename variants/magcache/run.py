@@ -71,7 +71,7 @@ def check_events(events, full_forwards):
 def load_generator(model, generation):
     steps = generation['reference_steps']
     if model == 'flux3':
-        from variants.opal_search.flux3 import load_adapter
+        from variants.image_policy_search.flux3 import load_adapter
         adapter = load_adapter(generation, 'cuda:0')
         transformer = adapter.pipe.transformer
         def generate(row): return flux_image(adapter, row, steps)

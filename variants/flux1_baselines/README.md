@@ -9,5 +9,5 @@ Install the original ECAD package used by these adapters in its separate
 compatible environment: `pip install git+https://github.com/AniAggarwal/ecad@876ff68`.
 DPCache's small source package and Apache-2.0 license are in `baselines/DPCache`.
 The runner accepts an existing paired FLUX.1 source run and calibrated matrix.
-The released ECAD Fast schedule is committed in `experiments/flux1-drawbench20/`.
+The released ECAD Fast schedule is committed in `experiments/flux1_dev_drawbench_20step/`.
 Model weights remain external resources.

@@ -19,10 +19,10 @@ The still image provides an alternative to the animation. Edit the script’s st
 
 ## Implementation references
 
-- [variants/opal_search/README.md](../variants/opal_search/README.md)
-- [variants/opal_search/templates/signals.py](../variants/opal_search/templates/signals.py)
-- [variants/opal_search/templates/updater.py](../variants/opal_search/templates/updater.py)
-- [variants/opal_search/policy.py](../variants/opal_search/policy.py)
+- [variants/image_policy_search/README.md](../variants/image_policy_search/README.md)
+- [variants/image_policy_search/templates/signals.py](../variants/image_policy_search/templates/signals.py)
+- [variants/image_policy_search/templates/updater.py](../variants/image_policy_search/templates/updater.py)
+- [variants/image_policy_search/policy.py](../variants/image_policy_search/policy.py)
 
 ## Visual reference
 

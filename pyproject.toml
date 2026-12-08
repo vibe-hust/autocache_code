@@ -13,11 +13,11 @@ dependencies = []
 metrics = ["image-reward==1.5", "transformers==4.44.2", "timm==0.6.13"]
 
 [project.scripts]
-reactive-samplers = "variants.opal_search.search:main"
+reactive-samplers = "variants.image_policy_search.search:main"
 
 [tool.setuptools.packages.find]
-include = ["reactive_samplers*", "variants.opal_search*", "variants.wan21_opal*", "variants.flux3_baselines*", "variants.wan21_baselines*", "variants.flux1_baselines*", "variants.flux1_transfer*", "variants.flux1_comparison*", "variants.random_reuse*", "variants.geneval2*", "variants.magcache*", "variants.seacache*", "baselines.qwen21_cache*", "baselines.BudCache*"]
+include = ["reactive_samplers*", "variants.image_policy_search*", "variants.video_policy_search*", "variants.flux3_baselines*", "variants.wan21_baselines*", "variants.flux1_baselines*", "variants.flux1_transfer*", "variants.flux1_comparison*", "variants.random_reuse*", "variants.geneval2*", "variants.magcache*", "variants.seacache*", "baselines.qwen21_cache*", "baselines.BudCache*"]
 
 [tool.setuptools.package-data]
-"variants.opal_search" = ["prompts/*.md", "templates/*.py"]
-"variants.wan21_opal" = ["prompts/*.md", "templates/*.py"]
+"variants.image_policy_search" = ["prompts/*.md", "templates/*.py"]
+"variants.video_policy_search" = ["prompts/*.md", "templates/*.py"]

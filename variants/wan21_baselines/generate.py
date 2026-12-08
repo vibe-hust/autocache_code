@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
 from reactive_samplers.report import write_json
-from variants.wan21_opal.evaluate import Evaluator
+from variants.video_policy_search.evaluate import Evaluator
 
 
 def load_entry(root, method):
@@ -46,11 +46,11 @@ def main():
     parser.add_argument("method", choices=("official", "teacache", "dicache", "seacache"))
     parser.add_argument("shard", type=int, metavar="SHARD_INDEX")
     args = parser.parse_args()
-    config = json.loads((args.root / "experiments/wan21-vbench124-820/baselines.json").read_text())
+    config = json.loads((args.root / "experiments/wan21_1_3b_vbench124_820/baselines.json").read_text())
     config["weights"] = str((args.root/config["weights"]).resolve())
     config["reference_directory"] = str(args.experiment/"official")
     config["gpus_per_method"] = int(os.environ.get("SLURM_NTASKS",1))
-    rows = [json.loads(line) for line in (args.root/"experiments/wan21-vbench124-820/test.jsonl").read_text().splitlines() if line.strip()][args.shard::config["gpus_per_method"]]
+    rows = [json.loads(line) for line in (args.root/"experiments/wan21_1_3b_vbench124_820/test.jsonl").read_text().splitlines() if line.strip()][args.shard::config["gpus_per_method"]]
     out = args.experiment / args.method
     out.mkdir(parents=True,exist_ok=True)
     entry = load_entry(args.root, args.method)

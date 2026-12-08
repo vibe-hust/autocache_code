@@ -11,8 +11,8 @@ def prepare(profile):
     root = Path(cfg.pop('output_dir')).resolve()
     root.mkdir(parents=True, exist_ok=False)
     rows = [dict(json.loads(line), split=split)
-            for split, path in [('exploration', 'experiments/flux3-drawbench30-170/development.jsonl'),
-                                ('evaluation', 'experiments/flux3-drawbench30-170/test.jsonl')]
+            for split, path in [('exploration', 'experiments/flux3_klein_base_drawbench30_170/development.jsonl'),
+                                ('evaluation', 'experiments/flux3_klein_base_drawbench30_170/test.jsonl')]
             for line in Path(path).read_text().splitlines() if line.strip()]
     write_json(root/'config.json', cfg)
     write_json(root/'prompts.json', rows)

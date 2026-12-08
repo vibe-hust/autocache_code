@@ -3,7 +3,7 @@
 Run from the repository root:
 
 ```bash
-python -m baselines.qwen21_cache.run_panel experiments/qwen21-drawbench40-baselines/generation.json
+python -m baselines.qwen21_cache.run_panel experiments/qwen21_drawbench40_baselines/generation.json
 ```
 
 The panel generates paired official, TeaCache, DiCache and SeaCache outputs with

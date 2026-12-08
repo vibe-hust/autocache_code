@@ -3,8 +3,8 @@
 The user is the authority. Keep changes minimal and preserve the official cache,
 solver, CFG, precision, prompts and seeds unless the user requests a change.
 
-- Paper image searches: `variants/opal_search/` (Qwen-Image-2.1 and FLUX3 Klein Base).
-- Paper video search: `variants/wan21_opal/` (Wan2.1-T2V-1.3B).
+- Paper image searches: `variants/image_policy_search/` (Qwen-Image-2.1 and FLUX3 Klein Base).
+- Paper video search: `variants/video_policy_search/` (Wan2.1-T2V-1.3B).
 - Policies edit `signals.py` and `updater.py`; the framework owns residuals,
   observations, evaluation and final development-only selection.
 - Formal data/configurations live in `experiments/`; frozen Single programs in

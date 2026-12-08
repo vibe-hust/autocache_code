@@ -13,7 +13,7 @@ export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 export WAN_EVALUATION_BACKEND=slurm
 export OPAL_EVALUATION_BACKEND=slurm
 export HF_HUB_OFFLINE=1
-module_name="${SEARCH_MODULE:-variants.opal_search.search}"
-config="${SEARCH_CONFIG:-experiments/qwen21-drawbench30-170/search.json}"
+module_name="${SEARCH_MODULE:-variants.image_policy_search.search}"
+config="${SEARCH_CONFIG:-experiments/qwen21_drawbench30_170/search.json}"
 "${REACTIVE_PYTHON:-python}" -m "$module_name" run "$config"
 "${REACTIVE_PYTHON:-python}" -m "$module_name" test "$config"

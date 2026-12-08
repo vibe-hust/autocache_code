@@ -5,7 +5,7 @@ import sys
 import tempfile
 
 from reactive_samplers.report import write_json
-from variants.opal_search.policy import FILES, Runtime, freeze
+from variants.image_policy_search.policy import FILES, Runtime, freeze
 
 
 def prepare(profile):
@@ -21,7 +21,7 @@ def prepare(profile):
     policy.mkdir()
     for name in (*FILES, 'manifest.json'):
         (policy/name).write_bytes((source/name).read_bytes())
-    freeze(Path(__file__).parents[1]/'opal_search/templates', root/'all_new', 'flux')
+    freeze(Path(__file__).parents[1]/'image_policy_search/templates', root/'all_new', 'flux')
     cfg['policy'] = str(policy)
     write_json(root/'config.json', cfg)
     updater = (source/'updater.py').read_text()

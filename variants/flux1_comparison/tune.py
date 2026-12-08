@@ -8,8 +8,8 @@ import torch
 from diffusers import FluxPipeline
 
 from reactive_samplers.qwen_metrics import LegacyMetrics
-from variants.opal_search.flux1 import sample_batch
-from variants.opal_search.policy import Runtime
+from variants.image_policy_search.flux1 import sample_batch
+from variants.image_policy_search.policy import Runtime
 from .run import ECADSettingsAdapter, save, summary
 
 

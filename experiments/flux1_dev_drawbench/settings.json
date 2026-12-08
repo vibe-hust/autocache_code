@@ -1,0 +1,10 @@
+{
+  "model": "FLUX.1-dev",
+  "transfer_profile": "experiments/flux3_to_flux1_dev_50step/config.json",
+  "search28_profile": "experiments/flux1_dev_drawbench_28step/search.json",
+  "search20_profile": "experiments/flux1_dev_drawbench_20step/search.json",
+  "derived20_profile": "experiments/flux1_dev_drawbench_20step/derived_from_28step.json",
+  "dpcache_K": 25,
+  "ecad_released_steps": 20,
+  "prompts": "original DrawBench prompts"
+}

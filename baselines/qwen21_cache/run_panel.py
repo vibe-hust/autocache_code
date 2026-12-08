@@ -157,7 +157,7 @@ def aggregate(cfg):
     records = [row for gpu in cfg.get('gpus', [0, 1])
                for row in json.loads((root / f'gpu{gpu}' / 'results.json').read_text())['images']]
     comparison = {}
-    prompt_dir = Path(__file__).resolve().parents[2] / 'experiments/qwen21-drawbench30-170'
+    prompt_dir = Path(__file__).resolve().parents[2] / 'experiments/qwen21_drawbench30_170'
     for method in cfg.get('methods', METHODS):
         images = [r for r in records if r['method'] == method]
         comparison[method] = summary(images)

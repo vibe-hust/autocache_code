@@ -10,7 +10,7 @@ import time
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('method', choices=['official', 'frozen', 'seacache', 'dicache'])
-    parser.add_argument('--config', default='experiments/geneval2/generation.json', type=Path)
+    parser.add_argument('--config', default='experiments/qwen21_drawbench_to_geneval2/generation.json', type=Path)
     args = parser.parse_args()
     cfg = json.loads(args.config.read_text())
     rows = json.loads(Path(cfg['prompts']).read_text())
@@ -19,7 +19,7 @@ def main():
     from diffusers import QwenImage21Pipeline
     from baselines.qwen21_cache.qwen21_batch_cache import Qwen21BatchCache
     from variants.seacache.qwen21 import Qwen21SeaCache
-    from variants.opal_search.policy import Runtime
+    from variants.image_policy_search.policy import Runtime
     from reactive_samplers.qwen_batch import BatchAdapter, sample_batch
     from reactive_samplers.report import write_json
 

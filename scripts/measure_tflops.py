@@ -16,9 +16,9 @@ from reactive_samplers.report import write_json
 
 
 EXPERIMENTS = {
-    'qwen21': ('qwen21-drawbench30-170', 170),
-    'flux3': ('flux3-drawbench30-170', 170),
-    'wan21': ('wan21-vbench124-820', 820),
+    'qwen21': ('qwen21_drawbench30_170', 170, 'qwen21_drawbench_single'),
+    'flux3': ('flux3_klein_base_drawbench30_170', 170, 'flux3_klein_base_drawbench_single'),
+    'wan21': ('wan21_1_3b_vbench124_820', 820, 'wan21_1_3b_vbench_single'),
 }
 METHODS = ('official', 'teacache', 'dicache', 'seacache', 'magcache', 'autocache')
 
@@ -95,7 +95,7 @@ def image_baseline(model, generation, method, settings):
 
 
 def image_policy(model, generation, policy):
-    from variants.opal_search.policy import Runtime
+    from variants.image_policy_search.policy import Runtime
 
     if model == 'qwen21':
         from baselines.qwen21_cache.run_panel import load_pipeline
@@ -104,7 +104,7 @@ def image_policy(model, generation, policy):
         adapter = BatchAdapter(load_pipeline(generation), **{
             key: generation[key] for key in ('guidance_scale', 'height', 'width', 'max_sequence_length')})
     else:
-        from variants.opal_search.flux3 import load_adapter, sample_batch
+        from variants.image_policy_search.flux3 import load_adapter, sample_batch
 
         adapter = load_adapter(generation, 'cuda:0')
     steps = generation['reference_steps']
@@ -160,7 +160,7 @@ def wan_baseline(method, settings):
 
 
 def wan_policy(generation, policy):
-    from variants.wan21_opal.evaluate import Evaluator
+    from variants.video_policy_search.evaluate import Evaluator
 
     evaluator = Evaluator(generation, 1, 64 * 1024 * 1024)
     evaluator.load()
@@ -189,19 +189,19 @@ def main():
     if args.policy is not None and args.method != 'autocache':
         parser.error('--policy applies to autocache only')
 
-    experiment, count = EXPERIMENTS[args.model]
+    experiment, count, policy_name = EXPERIMENTS[args.model]
     directory = ROOT / 'experiments' / experiment
     prompts = directory / 'test.jsonl'
     rows = read_prompts(prompts, count)
     generation = read_json(directory / 'generation.json')
     generation['model_path'] = str(args.model_path.resolve() if args.model_path else ROOT / generation['model_path'])
-    policy = (args.policy or ROOT / 'policies' / args.model).resolve()
+    policy = (args.policy or ROOT / 'policies' / policy_name).resolve()
     settings = {}
     if args.method == 'magcache':
         settings = read_json(ROOT / 'experiments' / 'magcache' / f'{args.model}.json')
         settings['calibration_prompt'] = str(ROOT / settings['calibration_prompt'])
     elif args.method != 'autocache':
-        baseline_config = ROOT / 'experiments/qwen21-drawbench40-baselines/generation.json'
+        baseline_config = ROOT / 'experiments/qwen21_drawbench40_baselines/generation.json'
         settings = read_json(baseline_config if args.model == 'qwen21' else directory / 'baselines.json')
 
     if args.model == 'wan21':

@@ -76,7 +76,7 @@ def aggregate(run, method, rows):
     folder = run / 'metrics' / method
     results = [json.loads((folder / (row['id'] + '.json')).read_text()) for row in rows]
     summary = summarize(results)
-    prompt_dir = Path(__file__).resolve().parents[2] / 'experiments/flux3-drawbench30-170'
+    prompt_dir = Path(__file__).resolve().parents[2] / 'experiments/flux3_klein_base_drawbench30_170'
     summary['splits'] = {
         name: summarize(group) for name, group in drawbench_splits(results, prompt_dir).items()}
     save(folder / 'results.json', results)

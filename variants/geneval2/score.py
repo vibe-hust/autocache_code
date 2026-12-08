@@ -9,7 +9,7 @@ import statistics
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('method',choices=['frozen','seacache','dicache'])
-    parser.add_argument('--config',default='experiments/geneval2/generation.json',type=Path)
+    parser.add_argument('--config',default='experiments/qwen21_drawbench_to_geneval2/generation.json',type=Path)
     args=parser.parse_args();cfg=json.loads(args.config.read_text())
     from reactive_samplers.evaluation import QualityMetrics
     from reactive_samplers.report import write_json

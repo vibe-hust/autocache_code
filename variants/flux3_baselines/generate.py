@@ -55,12 +55,12 @@ def main():
     cached = args.mode in ("teacache", "dicache", "seacache")
     if cached and (args.threshold is None or not math.isfinite(args.threshold) or args.threshold <= 0):
         parser.error("Choose a positive --threshold for this method")
-    parser_rows = Path("experiments/flux3-drawbench30-170")
+    parser_rows = Path("experiments/flux3_klein_base_drawbench30_170")
     rows = [json.loads(line) for name in ("development.jsonl", "test.jsonl")
             for line in (parser_rows/name).read_text().splitlines() if line.strip()]
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=True)
-    setup = json.loads(Path("experiments/flux3-drawbench30-170/baselines.json").read_text())
+    setup = json.loads(Path("experiments/flux3_klein_base_drawbench30_170/baselines.json").read_text())
     (root/"prompts.json").write_text(json.dumps(rows,ensure_ascii=False))
     pipe = load_pipeline(args.checkpoint)
 
